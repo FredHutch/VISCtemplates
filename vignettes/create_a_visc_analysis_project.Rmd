@@ -78,7 +78,7 @@ You still need to set the permissions to the project to vidd-visc:
 
 Set up branch protections:
 
-* In repository settings, protect the project's default branch and require pull request reviews before merging.
+* In repository settings, protect the project's default branch (typically `main`) and require pull request reviews before merging.
 
 ### Step Three: Documentation
 
@@ -90,7 +90,7 @@ Now you can begin editing the documentation.
 
 ### Step Four: Start Analysis Work
 
-The above setup steps are done on the project's default branch. When you're ready to begin work on the analysis, create a branch for the report.
+The above setup steps are done on the project's default branch (typically `main`). When you're ready to begin work on the analysis, create a branch for the report.
 For example, if you are working on a BAMA report, run this in a terminal:
 
 ```sh
@@ -108,7 +108,9 @@ use_visc_report(
 )
 ```
 
-See the "Using a VISC Report Template" vignette for available report types and more details on how to use a report template.
+Refer to documentation for `use_visc_report` for the full list of available options for `report_type`, including `"generic"` for general-purpose use, `"empty"` for a bare-bones skeleton, and additional assay-specific templates for `"nab"` and `"adcc"`.
+
+See the "Using a VISC Report Template" vignette for more details on how to use a report template.
 
 ```{r eval=FALSE}
 vignette("using_pdf_and_word_template")

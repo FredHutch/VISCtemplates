@@ -64,6 +64,7 @@ The VISC report R Markdown template knits to either a PDF or Word document.
 
 * Use the Knit button to select either the PDF (visc_pdf_document) or 
 Word (visc_word_document) output.
+* Note the shortcut Ctrl-Shift-K will run the first output in the YAML, will be the last output run (starts off as PDF first).
 * If you want to run both reports in one command, use `rmarkdown::render()` with `output_format = 'all'`.
 
 See the package README for Pandoc and LaTeX requirements. The report also uses
