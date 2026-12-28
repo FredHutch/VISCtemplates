@@ -23,7 +23,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/FredHutch/VISCtemplates/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/FredHutch/VISCtemplates/blob/v2.3.0/DESCRIPTION)
 
 Fulp J, Vendettuoli M, Gerber M, Mayer B, Slager D, MacPhee K, Lemire G,
 Sato A (2026). *VISCtemplates: Tools for writing reproducible reports at
