@@ -1,5 +1,6 @@
 ^renv$
 ^renv\.lock$
+^README\.Rmd$
 ^LICENSE\.md$
 ^VISCtemplates\.Rproj$
 ^\.Rproj\.user$
