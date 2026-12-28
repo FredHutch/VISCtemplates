@@ -2,7 +2,7 @@
 
 ## Description
 
-Describe your changes in detail. 
+Describe your changes in detail and a rationale for those changes, especially if the reasoning is not self-evident and/or already documented in adjacent code comments. This also applies to LLM-assisted changes.
 
 Give a short background, and outline important questions or details for the reviewer.
 
