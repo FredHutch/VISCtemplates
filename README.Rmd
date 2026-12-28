@@ -39,11 +39,12 @@ remotes::install_github("FredHutch/VISCtemplates", build_vignettes = TRUE)
 
 ## Requirements
 
-* R (version >= 3.0)
+* R (version >= 4.1)
 * RStudio (version >= 1.2)
     + Includes Pandoc (version >= 2.0), which is needed for Word reports.
-* TinyTeX (or MiKTeX), which is needed for PDF reports.
-    + `install.packages(“tinytex”)`
+    + If not using RStudio, install Pandoc separately
+* TinyTeX (or MiKTeX), which is also needed for PDF reports.
+    + `install.packages(tinytex)`
     + `tinytex::install_tinytex()`
 
 ## Vignettes
@@ -83,14 +84,15 @@ Use a VISC Report:
 use_visc_report(
   report_name = "VDCnnn_BAMA_PTreport_interim_blinded", # the name of the report file
   path = "BAMA", # the path within the active directory, usually the name of the assay
-  report_type = "bama" # "empty", "generic", "bama", or "nab"
+  report_type = "bama" # "empty", "generic", "bama", "nab", or "adcc"
 )
 ```
 
 ## Why use an R package structure?
 
-The R package structure is used for analysis projects because it provides an easily recognizable format for file organization and allows for the use of packages like devtools and roxygen2. For more information, see:
+By default, `create_visc_project()` creates an analysis project, not an R package. Set `package = TRUE` to include package-specific files such as
+`DESCRIPTION` and `NAMESPACE`. The R package structure provides an easily recognizable format for file organization and allows for the use of packages like devtools and roxygen2. For more information, see:
 
-1. Ben Marwick, Carl Boettiger, and Lincoln Mullen. Paper: [Packaging data analytical work reproducibily using R (and friends)](https://peerj.com/preprints/3192/)
+1. Ben Marwick, Carl Boettiger, and Lincoln Mullen. Paper: [Packaging data analytical work reproducibly using R (and friends)](https://peerj.com/preprints/3192/)
 2. Karthik Ram. Rstudio::conf 2019 talk: [How To Make Your Data Analysis Notebooks More Reproducible](https://github.com/karthik/rstudio2019)
 3. rOpenSci Community Call: [Reproducible Research with R](https://ropensci.org/commcalls/2019-07-30/)
