@@ -8,15 +8,24 @@
 #' @param proj_or_datapackage whether to load the data from an installed
 #'   datapackage (`datapackage`, the default) or the current project repo
 #'   (`proj` or `repo`)
-#' @param criteria character, a 32-digit hexadecimal data hash with lowercase
-#'   letters
+#' @param criteria NULL (default) or a character string containing exactly 32
+#'   lowercase hexadecimal characters. This is the expected hash of the loaded R
+#'   object, computed with [digest::digest()]. Not a package version or file
+#'   hash.
 #' @param package only used in `datapackage` mode. NULL (default; standard VISC
 #'   pdata naming) or character. If NULL, look for pdata named `.data` in
 #'   package <portion of `.data` before the first underscore>. If not NULL, look
 #'   for pdata named `.data` in package `package`.
-#' @param lib.loc library path from which to load the data package. Passed
-#'   internally to `utils::data()`. Default is `NULL`, which uses the first
-#'   element of `.libPaths()`
+#' @param lib.loc library path from which to load the data package when in
+#'   `datapackage` mode. Passed internally to `utils::data()`. NULL searches the
+#'   default library search location, typically the first element of
+#'   `.libPaths()`.
+#' @details A valid supplied hash is checked in both installed-datapackage and
+#'   project/repository modes. If `criteria` is NULL, a warning is issued and
+#'   the data are returned without checking. A malformed hash also causes a
+#'   warning and skips checking; it does not stop loading. A valid hash that
+#'   does not match the loaded object causes an error. A successful match
+#'   returns the object.
 #' @return pdata object
 #' @examples
 #' \dontrun{

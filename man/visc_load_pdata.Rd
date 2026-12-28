@@ -20,17 +20,20 @@ visc_load_pdata(
 datapackage (\code{datapackage}, the default) or the current project repo
 (\code{proj} or \code{repo})}
 
-\item{criteria}{character, a 32-digit hexadecimal data hash with lowercase
-letters}
+\item{criteria}{NULL (default) or a character string containing exactly 32
+lowercase hexadecimal characters. This is the expected hash of the loaded R
+object, computed with \code{\link[digest:digest]{digest::digest()}}. Not a package version or file
+hash.}
 
 \item{package}{only used in \code{datapackage} mode. NULL (default; standard VISC
 pdata naming) or character. If NULL, look for pdata named \code{.data} in
 package <portion of \code{.data} before the first underscore>. If not NULL, look
 for pdata named \code{.data} in package \code{package}.}
 
-\item{lib.loc}{library path from which to load the data package. Passed
-internally to \code{utils::data()}. Default is \code{NULL}, which uses the first
-element of \code{.libPaths()}}
+\item{lib.loc}{library path from which to load the data package when in
+\code{datapackage} mode. Passed internally to \code{utils::data()}. NULL searches the
+default library search location, typically the first element of
+\code{.libPaths()}.}
 }
 \value{
 pdata object
@@ -40,6 +43,14 @@ Allows for loading a pdata object either from active project
 repo (e.g., during review) or from the library installed location. This
 facilitates task switching when transitioning from ad hoc review to
 production reporting.
+}
+\details{
+A valid supplied hash is checked in both installed-datapackage and
+project/repository modes. If \code{criteria} is NULL, a warning is issued and
+the data are returned without checking. A malformed hash also causes a
+warning and skips checking; it does not stop loading. A valid hash that
+does not match the loaded object causes an error. A successful match
+returns the object.
 }
 \examples{
 \dontrun{
