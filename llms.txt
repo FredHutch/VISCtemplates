@@ -1,0 +1,174 @@
+# VISCtemplates
+
+The goal of VISCtemplates is to:
+
+- automate project setup
+- provide a common, easy-to-understand directory structure across
+  analyses
+- provide consistency across VISC reports
+
+## Installation
+
+The package is available on the Fred Hutch organization GitHub page.
+
+``` r
+
+remotes::install_github("FredHutch/VISCtemplates")
+
+# install the package with vignettes:
+remotes::install_github("FredHutch/VISCtemplates", build_vignettes = TRUE)
+```
+
+## Requirements
+
+- R (version \>= 4.1)
+- RStudio (version \>= 1.2)
+  - Includes Pandoc (version \>= 2.0), which is needed for Word reports.
+  - If not using RStudio, install Pandoc separately
+- TinyTeX (or MiKTeX), which is also needed for PDF reports.
+  - `install.packages(tinytex)`
+  - [`tinytex::install_tinytex()`](https://rdrr.io/pkg/tinytex/man/install_tinytex.html)
+
+## Vignettes
+
+The package vignettes will guide you through setting up an analysis
+project with VISCtemplates and
+[usethis](https://github.com/r-lib/usethis) and using a VISC report
+template.
+
+``` r
+
+vignette("using_pdf_and_word_template")
+vignette("create_a_visc_analysis_project")
+```
+
+## Usage
+
+Many of the functions in this package build on functions from
+[usethis](https://github.com/r-lib/usethis) and
+[rmarkdown](https://github.com/rstudio/rmarkdown). Like usethis, most
+`use_*()` functions operate on the active project. VISCtemplates is
+designed to be used interactively.
+
+The main functions in VISCtemplates are
+[`create_visc_project()`](https://fredhutch.github.io/VISCtemplates/reference/create_visc_project.md),
+for setting up analysis projects, and
+[`use_visc_report()`](https://fredhutch.github.io/VISCtemplates/reference/use_visc_report.md),
+for using VISC report templates. Take a look at the package vignettes
+for more details.
+
+Create an analysis project:
+
+``` r
+
+path <- "~/mydir/VDCnnnAnalysis"
+
+create_visc_project(path)
+```
+
+Use a VISC Report:
+
+``` r
+
+use_visc_report(
+  report_name = "VDCnnn_BAMA_PTreport_interim_blinded", # the name of the report file
+  path = "BAMA", # the path within the active directory, usually the name of the assay
+  report_type = "bama" # "empty", "generic", "bama", "nab", or "adcc"
+)
+```
+
+## Why use an R package structure?
+
+By default,
+[`create_visc_project()`](https://fredhutch.github.io/VISCtemplates/reference/create_visc_project.md)
+creates an analysis project, not an R package. Set `package = TRUE` to
+include package-specific files such as `DESCRIPTION` and `NAMESPACE`.
+The R package structure provides an easily recognizable format for file
+organization and allows for the use of packages like devtools and
+roxygen2. For more information, see:
+
+1.  Ben Marwick, Carl Boettiger, and Lincoln Mullen. Paper: [Packaging
+    data analytical work reproducibly using R (and
+    friends)](https://peerj.com/preprints/3192/)
+2.  Karthik Ram. Rstudio::conf 2019 talk: [How To Make Your Data
+    Analysis Notebooks More
+    Reproducible](https://github.com/karthik/rstudio2019)
+3.  rOpenSci Community Call: [Reproducible Research with
+    R](https://ropensci.org/commcalls/2019-07-30/)
+
+# Package index
+
+## Project Setup
+
+- [`create_visc_project()`](https://fredhutch.github.io/VISCtemplates/reference/create_visc_project.md)
+  : Create a VISC project
+- [`use_visc_gitignore()`](https://fredhutch.github.io/VISCtemplates/reference/use_visc_gitignore.md)
+  : Add to .gitignore file
+- [`use_visc_docs()`](https://fredhutch.github.io/VISCtemplates/reference/use_visc_docs.md)
+  : Create a VISC docs directory with template files
+- [`use_visc_methods()`](https://fredhutch.github.io/VISCtemplates/reference/use_visc_methods.md)
+  : Use template files for methods sections in PT reports
+- [`use_visc_pr_template()`](https://fredhutch.github.io/VISCtemplates/reference/use_visc_pr_template.md)
+  : Add a pull request template to a hidden .github directory
+- [`use_visc_readme()`](https://fredhutch.github.io/VISCtemplates/reference/use_visc_readme.md)
+  : Use a VISC README template for the project
+
+## Report Templates
+
+- [`use_visc_report()`](https://fredhutch.github.io/VISCtemplates/reference/use_visc_report.md)
+  : Use a VISC Report Template
+- [`visc_pdf_document()`](https://fredhutch.github.io/VISCtemplates/reference/visc_pdf_document.md)
+  : Convert to a VISC Report PDF/LaTeX document
+- [`visc_word_document()`](https://fredhutch.github.io/VISCtemplates/reference/visc_word_document.md)
+  : Convert to a VISC Report Word document
+- [`insert_break()`](https://fredhutch.github.io/VISCtemplates/reference/insert_break.md)
+  : Insert a page break
+- [`insert_fig_subchunk()`](https://fredhutch.github.io/VISCtemplates/reference/insert_fig_subchunk.md)
+  : knitr figure wrapper for ggplot2-type objects
+- [`insert_ref()`](https://fredhutch.github.io/VISCtemplates/reference/insert_ref.md)
+  : Cross-reference a figure, table, or section
+- [`insert_references_section_header()`](https://fredhutch.github.io/VISCtemplates/reference/insert_references_section_header.md)
+  : Insert references section header
+
+## Interacting with Data and Servers
+
+- [`install_git_workaround()`](https://fredhutch.github.io/VISCtemplates/reference/install_git_workaround.md)
+  :
+
+  Wrapper to use
+  [`remotes::install_git()`](https://remotes.r-lib.org/reference/install_git.html)
+  on network drive paths
+
+- [`networks_path()`](https://fredhutch.github.io/VISCtemplates/reference/paths.md)
+  [`trials_path()`](https://fredhutch.github.io/VISCtemplates/reference/paths.md)
+  [`datapackage_path()`](https://fredhutch.github.io/VISCtemplates/reference/paths.md)
+  : Construct paths
+
+- [`visc_load_pdata()`](https://fredhutch.github.io/VISCtemplates/reference/visc_load_pdata.md)
+  : Load a VISC pdata object and check data hash
+
+## Other
+
+- [`check_pandoc_version()`](https://fredhutch.github.io/VISCtemplates/reference/check_pandoc_version.md)
+  : Check pandoc version
+- [`get_output_type()`](https://fredhutch.github.io/VISCtemplates/reference/get_output_type.md)
+  : Get output type for warnings and markup
+- [`install_load_cran_packages()`](https://fredhutch.github.io/VISCtemplates/reference/install_load_cran_packages.md)
+  : Check for package, install if needed, and load
+- [`set_kable_warnings()`](https://fredhutch.github.io/VISCtemplates/reference/set_kable_warnings.md)
+  : Set kable warnings based on output type
+- [`set_pandoc_markup()`](https://fredhutch.github.io/VISCtemplates/reference/set_pandoc_markup.md)
+  : Set pandoc markup
+- [`use_slide_deck()`](https://fredhutch.github.io/VISCtemplates/reference/use_slide_deck.md)
+  : Use a Slide Deck
+- [`visc_pptx_document()`](https://fredhutch.github.io/VISCtemplates/reference/visc_pptx_document.md)
+  : Custom PowerPoint output format for VISC slide decks
+
+# Articles
+
+### All vignettes
+
+- [How to use a VISC analysis project
+  template](https://fredhutch.github.io/VISCtemplates/articles/create_a_visc_analysis_project.md):
+- [Using a VISC Report
+  Template](https://fredhutch.github.io/VISCtemplates/articles/using_pdf_and_word_template.md):
