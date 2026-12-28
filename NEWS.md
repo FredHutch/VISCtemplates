@@ -3,7 +3,8 @@
 Improvements for users
 
 * Add pkgdown website (#323)
-* Review and update misc. package documentation (#367)
+* Review and update misc. package documentation (#367, #369)
+* Add Rmd-to-PPTX slide template with Fred Hutch branding (#363)
 
 Bugfixes
 
